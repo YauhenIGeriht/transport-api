@@ -1,0 +1,34 @@
+parameters:
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/DependencyInjection/'
+      - '../src/Domain/Entity/'
+      - '../src/Domain/ValueObject/'
+      - '../src/Domain/Enum/'
+      - '../src/Domain/Exception/'
+      - '../src/Domain/Specification/'
+      - '../src/Domain/Factory/'
+      - '../src/Domain/Strategy/'
+      - '../src/Application/DTO/Request/'
+      - '../src/Application/DTO/Response/'
+      - '../src/Kernel.php'
+
+  # Controllers
+  App\Infrastructure\Controller\:
+    resource: '../src/Infrastructure/Controller/'
+    public: true
+    tags: ['controller.service_arguments']
+
+  # Repository bindings (explicit aliases for clarity, autowired automatically)
+  App\Domain\Repository\TruckRepositoryInterface: '@App\Infrastructure\Repository\TruckRepository'
+  App\Domain\Repository\TrailerRepositoryInterface: '@App\Infrastructure\Repository\TrailerRepository'
+  App\Domain\Repository\FleetSetRepositoryInterface: '@App\Infrastructure\Repository\FleetSetRepository'
+  App\Domain\Repository\ServiceOrderRepositoryInterface: '@App\Infrastructure\Repository\ServiceOrderRepository'
